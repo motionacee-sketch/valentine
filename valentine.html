@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Babygirl 🎀</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      max-width: 360px;
+    }
+
+    h1 {
+      color: #ff4b5c;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 18px;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    img {
+      width: 220px;
+      margin: 12px 0;
+    }
+
+    .buttons {
+      margin-top: 25px;
+      position: relative;
+      height: 80px;
+    }
+
+    button {
+      padding: 12px 26px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      position: absolute;
+      transition: 0.3s;
+    }
+
+    #yesBtn {
+      background: #ff4b5c;
+      color: white;
+      left: 20%;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.1);
+    }
+
+    #noBtn {
+      background: #ddd;
+      color: #333;
+      left: 55%;
+    }
+
+    .hearts {
+      position: fixed;
+      top: -10px;
+      font-size: 24px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- QUESTION PAGE -->
+  <div class="card" id="card">
+    <img src="question.gif" alt="cute penguin">
+
+    <h1>hey my babygirl 🎀</h1>
+
+    <p>
+      I wanna ask you something.. 🫣<br>
+      So pingi 💕<br><br>
+      Would you like to be my valentine? 💌
+    </p>
+
+    <div class="buttons">
+      <button id="yesBtn" onclick="sayYes()">Yes 😘</button>
+      <button id="noBtn" onmouseover="moveNo()">No 😞</button>
+    </div>
+  </div>
+
+<script>
+ function moveNo() {
+  const noBtn = document.getElementById("noBtn");
+  const container = document.querySelector(".buttons");
+
+  const maxX = container.clientWidth - noBtn.offsetWidth;
+  const maxY = container.clientHeight - noBtn.offsetHeight;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+
+  // tiny jitter effect
+  noBtn.style.transform = "translateX(-5px)";
+  setTimeout(() => {
+    noBtn.style.transform = "translateX(5px)";
+  }, 80);
+}
+
+
+  function sayYes() {
+    document.body.innerHTML = `
+      <div class="card">
+        <img src="yes1.gif" alt="cute kiss">
+
+        <h1>YAYAYAYAY 😘😘</h1>
+
+        <p>
+          Thank you my queen 🩷<br>
+          My forever Valentine 💍❤️
+        </p>
+
+        <img src="yes2.gif" alt="cute dance">
+      </div>
+    `;
+    createHearts();
+  }
+
+  function createHearts() {
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.classList.add("hearts");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 5000);
+    }, 300);
+  }
+</script>
+
+</body>
+</html>
